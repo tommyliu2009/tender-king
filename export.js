@@ -1,6 +1,6 @@
 /* 標案王：前端匯出 Excel（UTF-8 BOM CSV，Excel 直接開啟不亂碼） */
 window.TKX={
- SRC:'資料來源：標案王 www.bidking.tw｜仁禾管理顧問 tommyliu2009@gmail.com',
+ SRC:'資料來源：標案王 www.bidking.tw｜仁禾資訊管理 tommyliu2009@gmail.com',
  cell(v){v=v==null?'':String(v).replace(/\s+/g,' ').trim();if(/^[=+\-@]/.test(v))v="'"+v;return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v},
  csv(name,header,rows){const L=[header,...rows].map(r=>r.map(TKX.cell).join(','));L.push('',TKX.cell(TKX.SRC));
   const b=new Blob(['\ufeff'+L.join('\r\n')],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');
